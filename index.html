@@ -1,0 +1,1490 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portfolio personnel de Prispel, étudiant en informatique et créateur multimédia.">
+    <title>Prispel | Portfolio</title>
+
+    <!-- Icônes -->
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<style>
+
+/* =========================
+   CONFIGURATION GÉNÉRALE
+========================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+    --background: #08111f;
+    --background-light: #101e32;
+    --card: #12243a;
+    --primary: #00a8ff;
+    --secondary: #00d4ff;
+    --white: #ffffff;
+    --text: #c5d0df;
+    --muted: #8797aa;
+    --border: rgba(255,255,255,0.09);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--background);
+    color: var(--white);
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+.section {
+    padding: 100px 9%;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.section-title p {
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+}
+
+.section-title h2 {
+    font-size: 35px;
+    font-weight: 700;
+}
+
+.section-title h2 span,
+.logo span {
+    color: var(--primary);
+}
+
+
+/* =========================
+   NAVIGATION
+========================= */
+
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    background: rgba(8,17,31,0.94);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid var(--border);
+}
+
+.navbar {
+    height: 75px;
+    padding: 0 9%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.nav-links a {
+    color: var(--text);
+    font-size: 12px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--primary);
+}
+
+
+/* =========================
+   ACCUEIL
+========================= */
+
+.hero {
+    min-height: 100vh;
+    padding: 130px 9% 70px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 60px;
+    background:
+        radial-gradient(circle at 80% 40%,
+        rgba(0,168,255,0.12), transparent 35%);
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.welcome {
+    color: var(--primary);
+    letter-spacing: 3px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: 50px;
+    line-height: 1.2;
+    margin-bottom: 15px;
+}
+
+.hero h1 span {
+    color: var(--primary);
+}
+
+.hero h2 {
+    color: var(--secondary);
+    font-size: 21px;
+    margin-bottom: 25px;
+    font-weight: 500;
+}
+
+.hero-description {
+    color: var(--text);
+    line-height: 1.9;
+    font-size: 14px;
+    max-width: 570px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
+
+.btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 23px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid var(--primary);
+    transition: 0.3s;
+}
+
+.primary-btn {
+    background: var(--primary);
+    color: white;
+}
+
+.primary-btn:hover {
+    background: #0085d1;
+    transform: translateY(-4px);
+}
+
+.secondary-btn {
+    color: var(--primary);
+}
+
+.secondary-btn:hover {
+    background: var(--primary);
+    color: white;
+    transform: translateY(-4px);
+}
+
+.social-links {
+    display: flex;
+    gap: 15px;
+    margin-top: 35px;
+}
+
+.social-links a {
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--primary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary);
+    transition: 0.3s;
+}
+
+.social-links a:hover {
+    background: var(--primary);
+    color: white;
+    transform: translateY(-5px);
+}
+
+
+/* =========================
+   PHOTO RECTANGULAIRE
+========================= */
+
+.hero-image {
+    position: relative;
+    flex-shrink: 0;
+}
+
+.photo-frame {
+    width: 330px;
+    height: 430px;
+    border: 3px solid var(--primary);
+    border-radius: 12px;
+    padding: 10px;
+    background: var(--background-light);
+    box-shadow: 0 0 35px rgba(0,168,255,0.2);
+    position: relative;
+    z-index: 2;
+    overflow: hidden;
+}
+
+.photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+.photo-decoration {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border: 2px solid var(--secondary);
+    border-radius: 12px;
+    top: 20px;
+    left: 20px;
+    z-index: 1;
+}
+
+
+/* =========================
+   À PROPOS
+========================= */
+
+.about {
+    background: var(--background-light);
+}
+
+.about-content {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 50px;
+    align-items: center;
+}
+
+.about-text h3 {
+    font-size: 23px;
+    margin-bottom: 20px;
+}
+
+.about-text p {
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.9;
+    margin-bottom: 18px;
+}
+
+.about-text .btn {
+    margin-top: 15px;
+}
+
+.about-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.info-card {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 20px 15px;
+    border-radius: 9px;
+    transition: 0.3s;
+}
+
+.info-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--primary);
+}
+
+.info-card i {
+    color: var(--primary);
+    font-size: 22px;
+}
+
+.info-card h4 {
+    font-size: 12px;
+    margin-bottom: 5px;
+}
+
+.info-card p {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+
+/* =========================
+   COMPÉTENCES
+========================= */
+
+.skills-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.skill-category {
+    background: var(--card);
+    padding: 28px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.skill-category h3 {
+    font-size: 17px;
+    margin-bottom: 25px;
+    color: var(--secondary);
+}
+
+.skill-category h3 i {
+    margin-right: 10px;
+}
+
+.skill-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.skill-card {
+    background: rgba(255,255,255,0.04);
+    padding: 20px 10px;
+    border-radius: 8px;
+    text-align: center;
+    border: 1px solid transparent;
+    transition: 0.3s;
+}
+
+.skill-card:hover {
+    border-color: var(--primary);
+    transform: translateY(-7px);
+    background: rgba(0,168,255,0.08);
+}
+
+.skill-card img {
+    width: 38px;
+    height: 38px;
+    object-fit: contain;
+    margin: 0 auto 12px;
+}
+
+.skill-card p {
+    color: var(--text);
+    font-size: 11px;
+}
+
+
+/* =========================
+   PROJETS
+========================= */
+
+.projects {
+    background: var(--background-light);
+}
+
+.project-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.project-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 30px;
+    transition: 0.3s;
+}
+
+.project-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--primary);
+    box-shadow: 0 10px 30px rgba(0,168,255,0.08);
+}
+
+.project-icon {
+    width: 55px;
+    height: 55px;
+    background: rgba(0,168,255,0.12);
+    color: var(--primary);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 10px;
+    font-size: 23px;
+    margin-bottom: 20px;
+}
+
+.project-card h3 {
+    font-size: 18px;
+    margin-bottom: 12px;
+}
+
+.project-card p {
+    color: var(--text);
+    line-height: 1.8;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.project-tags span {
+    color: var(--secondary);
+    background: rgba(0,168,255,0.1);
+    padding: 6px 10px;
+    border-radius: 4px;
+    font-size: 10px;
+}
+
+
+/* =========================
+   FORMATION
+========================= */
+
+.timeline {
+    max-width: 750px;
+    margin: auto;
+}
+
+.timeline-item {
+    display: flex;
+    gap: 25px;
+    align-items: flex-start;
+}
+
+.timeline-icon {
+    min-width: 55px;
+    height: 55px;
+    background: var(--primary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+}
+
+.timeline-content {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 25px;
+    width: 100%;
+}
+
+.timeline-content span {
+    color: var(--secondary);
+    font-size: 12px;
+}
+
+.timeline-content h3 {
+    margin: 10px 0;
+    font-size: 18px;
+}
+
+.timeline-content h4 {
+    color: var(--primary);
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.timeline-content p {
+    color: var(--text);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+
+/* =========================
+   LANGUES
+========================= */
+
+.languages {
+    background: var(--background-light);
+}
+
+.language-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.language-card {
+    background: var(--card);
+    padding: 30px;
+    text-align: center;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    transition: 0.3s;
+}
+
+.language-card:hover {
+    transform: translateY(-7px);
+    border-color: var(--primary);
+}
+
+.language-card i {
+    color: var(--primary);
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.language-card h3 {
+    font-size: 18px;
+    margin-bottom: 8px;
+}
+
+.language-card p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 20px;
+}
+
+.level {
+    height: 7px;
+    width: 100%;
+    background: rgba(255,255,255,0.1);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.level span {
+    height: 100%;
+    display: block;
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    border-radius: 10px;
+}
+
+
+/* =========================
+   LOISIRS
+========================= */
+
+.hobby-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.hobby-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 30px 15px;
+    border-radius: 10px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.hobby-card:hover {
+    background: rgba(0,168,255,0.1);
+    border-color: var(--primary);
+    transform: translateY(-7px);
+}
+
+.hobby-card i {
+    font-size: 30px;
+    color: var(--primary);
+    margin-bottom: 15px;
+}
+
+.hobby-card h3 {
+    font-size: 14px;
+}
+
+
+/* =========================
+   CONTACT
+========================= */
+
+.contact {
+    background: var(--background-light);
+}
+
+.contact-container {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 50px;
+}
+
+.contact-info h3 {
+    font-size: 23px;
+    margin-bottom: 15px;
+}
+
+.contact-info > p {
+    color: var(--text);
+    font-size: 13px;
+    line-height: 1.9;
+    margin-bottom: 30px;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+    color: var(--text);
+    font-size: 13px;
+}
+
+.contact-item i {
+    width: 40px;
+    height: 40px;
+    background: rgba(0,168,255,0.1);
+    color: var(--primary);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 8px;
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.contact-form input,
+.contact-form textarea {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 15px;
+    color: white;
+    outline: none;
+    font-family: inherit;
+    font-size: 13px;
+    width: 100%;
+    resize: vertical;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: var(--primary);
+}
+
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+    color: var(--muted);
+}
+
+.contact-form button {
+    align-self: flex-start;
+    font-family: inherit;
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+.footer {
+    padding: 30px 9%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #050b14;
+    border-top: 1px solid var(--border);
+}
+
+.footer p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.back-top {
+    width: 40px;
+    height: 40px;
+    background: var(--primary);
+    border-radius: 6px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+/* =========================
+   RESPONSIVE - TABLETTES
+========================= */
+
+@media (max-width: 1100px) {
+
+    .navbar {
+        padding: 0 5%;
+    }
+
+    .nav-links {
+        gap: 12px;
+    }
+
+    .nav-links a {
+        font-size: 11px;
+    }
+
+    .hero {
+        padding-left: 6%;
+        padding-right: 6%;
+    }
+
+    .hero h1 {
+        font-size: 40px;
+    }
+
+    .photo-frame {
+        width: 280px;
+        height: 380px;
+    }
+}
+
+
+/* =========================
+   RESPONSIVE - MOBILES
+========================= */
+
+@media (max-width: 768px) {
+
+    .section {
+        padding: 75px 6%;
+    }
+
+    .navbar {
+        height: auto;
+        padding: 20px 6%;
+        align-items: flex-start;
+        gap: 20px;
+        flex-direction: column;
+    }
+
+    .nav-links {
+        width: 100%;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px 18px;
+    }
+
+    .nav-links a {
+        font-size: 11px;
+    }
+
+    .hero {
+        padding-top: 190px;
+        flex-direction: column-reverse;
+        text-align: center;
+        gap: 50px;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    .hero h2 {
+        font-size: 17px;
+    }
+
+    .hero-description {
+        font-size: 13px;
+    }
+
+    .hero-buttons,
+    .social-links {
+        justify-content: center;
+    }
+
+    .photo-frame {
+        width: 260px;
+        height: 340px;
+    }
+
+    .about-content {
+        grid-template-columns: 1fr;
+    }
+
+    .skills-container {
+        grid-template-columns: 1fr;
+    }
+
+    .project-container {
+        grid-template-columns: 1fr;
+    }
+
+    .language-container {
+        grid-template-columns: 1fr;
+    }
+
+    .hobby-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .contact-container {
+        grid-template-columns: 1fr;
+    }
+
+    .footer {
+        flex-direction: column;
+        gap: 20px;
+        text-align: center;
+    }
+}
+
+
+/* =========================
+   PETITS ÉCRANS
+========================= */
+
+@media (max-width: 420px) {
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .section-title h2 {
+        font-size: 27px;
+    }
+
+    .about-info {
+        grid-template-columns: 1fr;
+    }
+
+    .skill-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hobby-container {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+    }
+
+    .hero-buttons .btn {
+        width: 100%;
+    }
+}
+
+</style>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <header class="header">
+        <nav class="navbar">
+            <a href="#accueil" class="logo">
+                BE Arson Pristel<span></span>
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="#accueil">Accueil</a></li>
+                <li><a href="#apropos">À propos</a></li>
+                <li><a href="#competences">Compétences</a></li>
+                <li><a href="#projets">Projets</a></li>
+                <li><a href="#formation">Formation</a></li>
+                <li><a href="#langues">Langues</a></li>
+                <li><a href="#loisirs">Loisirs</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+
+    <!-- ACCUEIL -->
+    <section class="hero" id="accueil">
+
+        <div class="hero-content">
+            <p class="welcome">BIENVENUE SUR MON PORTFOLIO</p>
+
+            <h1>Bonjour, je suis <span>Prispel</span></h1>
+
+            <h2>Étudiant en Informatique & Créateur Multimédia</h2>
+
+            <p class="hero-description">
+                Passionné par les nouvelles technologies, le développement
+                informatique, le montage vidéo et la création numérique.
+                Mon objectif est de développer mes compétences et de réaliser
+                des projets innovants.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#projets" class="btn primary-btn">
+                    Découvrir mes projets
+                </a>
+
+                <a href="CV.pdf" class="btn secondary-btn" download>
+                    <i class="fa-solid fa-download"></i>
+                    Télécharger mon CV
+                </a>
+            </div>
+
+            <div class="social-links">
+                <a href="https://facebook.com/" target="_blank">
+                    <i class="fa-brands fa-facebook"></i>
+                </a>
+
+                <a href="https://instagram.com/" target="_blank">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+
+            
+                <a href="https://tiktok.com/" target="_blank">
+                    <i class="fa-brands fa-tiktok"></i>
+                </a>
+            </div>
+        </div>
+
+        <div class="hero-image">
+            <div class="photo-frame">
+                <img src="prispel.jpg" alt="Photo de Prispel">
+            </div>     
+        </div>
+
+    </section>
+
+
+    <!-- À PROPOS -->
+    <section class="section about" id="apropos">
+
+        <div class="section-title">
+            <p>QUI SUIS-JE ?</p>
+            <h2>À propos de <span>moi</span></h2>
+        </div>
+
+        <div class="about-content">
+
+            <div class="about-text">
+                <h3>Étudiant passionné par l'informatique et le multimédia</h3>
+
+                <p>
+                    Je suis étudiant en deuxième année à l'ISPM,
+                    dans le domaine de l'informatique.
+                    Je m'intéresse particulièrement au développement
+                    informatique, aux nouvelles technologies et à la
+                    création multimédia.
+                </p>
+                <p>
+                    Je pratique également le montage vidéo avec
+                    DaVinci Resolve et la retouche graphique avec Photoshop.
+                    J'aime apprendre de nouvelles techniques et transformer
+                    mes idées en projets créatifs.
+                </p>
+
+                <p>
+                    Mon ambition est de devenir ingénieur en intelligence
+                    artificielle et de développer une carrière dans
+                    la production audiovisuelle.
+                </p>
+
+                <a href="#contact" class="btn primary-btn">
+                    Me contacter
+                </a>
+            </div>
+
+            <div class="about-info">
+
+                <div class="info-card">
+                    <i class="fa-solid fa-user"></i>
+                    <div>
+                        <h4>Nom</h4>
+                        <p>Pristel</p>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                    <div>
+                        <h4>Études</h4>
+                        <p>Informatique</p>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <div>
+                        <h4>Localisation</h4>
+                        <p>Antananarivo, Madagascar</p>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <i class="fa-solid fa-briefcase"></i>
+                    <div>
+                        <h4>Domaine</h4>
+                        <p>Informatique & Multimédia</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- COMPÉTENCES -->
+    <section class="section skills" id="competences">
+
+        <div class="section-title">
+            <p>MON SAVOIR-FAIRE</p>
+            <h2>Mes <span>compétences</span></h2>
+        </div>
+
+        <div class="skills-container">
+
+            <!-- Développement -->
+            <div class="skill-category">
+                <h3><i class="fa-solid fa-code"></i> Développement</h3>
+
+                <div class="skill-grid">
+
+                    <div class="skill-card">
+                        <img src="https://cdn.simpleicons.org/html5/E34F26"
+                        alt="HTML5">
+                        <p>HTML5</p>
+                    </div>
+
+                    <div class="skill-card">
+                        <img src="https://cdn.simpleicons.org/css/1572B6"
+                        alt="CSS3">
+                        <p>CSS3</p>
+                    </div>
+
+                    <div class="skill-card">
+                        <img src="https://cdn.simpleicons.org/javascript/F7DF1E"
+                        alt="JavaScript">
+                        <p>JavaScript</p>
+                    </div>
+
+                    <div class="skill-card">
+                        <img src="https://cdn.simpleicons.org/php/777BB4"
+                        alt="PHP">
+                        <p>PHP</p>
+                    </div>
+
+                    <div class="skill-card">
+                        <img src="https://cdn.simpleicons.org/mysql/4479A1"
+                        alt="MySQL">
+                        <p>MySQL</p>
+                    </div>
+
+                </div>
+            </div>
+
+
+            <!-- Montage vidéo -->
+            <div class="skill-category">
+                <h3><i class="fa-solid fa-video"></i> Montage vidéo</h3>
+
+                <div class="skill-grid">
+
+                    <div class="skill-card">
+                        <img src="https://cdn.simpleicons.org/davinciresolve/233A51"
+                        alt="DaVinci Resolve">
+                        <p>DaVinci Resolve</p>
+                    </div>
+
+                    <div class="skill-card">
+                        <img src="https://www.adobe.com/cc-shared/assets/img/product-icons/svg/premiere-pro.svg"
+                        alt="Premiere Pro">
+                        <p>Premiere Pro</p>
+                    </div>
+
+                    <div class="skill-card">
+                        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Capcut-icon.svg"
+                        alt="CapCut">
+                        <p>CapCut</p>
+                    </div>
+
+                </div>
+            </div>
+
+
+            <!-- Design graphique -->
+            <div class="skill-category">
+                <h3><i class="fa-solid fa-pen-nib"></i> Design graphique</h3>
+
+                <div class="skill-grid">
+
+                    <div class="skill-card">
+                        <img src="https://www.adobe.com/cc-shared/assets/img/product-icons/svg/photoshop-40.svg"
+                        alt="Photoshop">
+                        <p>Photoshop</p>
+                    </div>
+
+                    <div class="skill-card">
+                        <img src="https://www.adobe.com/cc-shared/assets/img/product-icons/svg/illustrator-40.svg"
+                        alt="Illustrator">
+                        <p>Illustrator</p>
+                    </div>
+
+                </div>
+            </div>
+
+
+            <!-- 3D et création -->
+            <div class="skill-category">
+                <h3><i class="fa-solid fa-cube"></i> 3D & Création</h3>
+
+                <div class="skill-grid">
+
+                    <div class="skill-card">
+                        <img src="https://cdn.simpleicons.org/blender/F5792A"
+                        alt="Blender">
+                        <p>Blender</p>
+                    </div>
+
+                    <div class="skill-card">
+                        <img src="https://cdn.simpleicons.org/unity/FFFFFF"
+                        alt="Unity">
+                        <p>Unity</p>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- PROJETS -->
+    <section class="section projects" id="projets">
+
+        <div class="section-title">
+            <p>MES RÉALISATIONS</p>
+            <h2>Mes <span>projets</span></h2>
+        </div>
+
+        <div class="project-container">
+
+            <div class="project-card">
+                <div class="project-icon">
+                    <i class="fa-solid fa-database"></i>
+                </div>
+
+                <h3>Gestion des notes ISPM</h3>
+
+                <p>
+                    Conception d'une application web de gestion des notes
+                    des étudiants avec PHP, MySQL, HTML et CSS.
+                </p>
+
+                <div class="project-tags">
+                    <span>PHP</span>
+                    <span>MySQL</span>
+                    <span>HTML</span>
+                    <span>CSS</span>
+                </div>
+            </div>
+
+
+            <div class="project-card">
+                <div class="project-icon">
+                    <i class="fa-solid fa-film"></i>
+                </div>
+
+                <h3>Production audiovisuelle</h3>
+
+                <p>
+                    Création et montage de vidéos, réalisation de contenus
+                    audiovisuels et travail sur les effets visuels.
+                </p>
+
+                <div class="project-tags">
+                    <span>DaVinci Resolve</span>
+                    <span>Montage</span>
+                    <span>Vidéo</span>
+                </div>
+            </div>
+
+
+            <div class="project-card">
+                <div class="project-icon">
+                    <i class="fa-solid fa-image"></i>
+                </div>
+
+                <h3>Création graphique</h3>
+
+                <p>
+                    Réalisation de visuels numériques, affiches,
+                    compositions graphiques et créations typographiques.
+                </p>
+
+                <div class="project-tags">
+                    <span>Photoshop</span>
+                    <span>Illustrator</span>
+                    <span>Design</span>
+                </div>
+            </div>
+
+
+            <div class="project-card">
+                <div class="project-icon">
+                    <i class="fa-solid fa-cube"></i>
+                </div>
+
+                <h3>Animation et 3D</h3>
+
+                <p>
+                    Exploration de la modélisation 3D, de l'animation
+                    et des environnements numériques interactifs.
+                </p>
+
+                <div class="project-tags">
+                    <span>Blender</span>
+                    <span>Unity</span>
+                    <span>3D</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- FORMATION -->
+    <section class="section education" id="formation">
+
+        <div class="section-title">
+            <p>MON PARCOURS</p>
+            <h2>Ma <span>formation</span></h2>
+        </div>
+
+        <div class="timeline">
+
+            <div class="timeline-item">
+                <div class="timeline-icon">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+
+                <div class="timeline-content">
+                    <span>En cours</span>
+                    <h3>Deuxième année universitaire</h3>
+                    <h4>ISPM – Antananarivo</h4>
+                    <p>
+                        Études en informatique, apprentissage de la
+                        programmation, des bases de données et des
+                        technologies numériques.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- LANGUES -->
+    <section class="section languages" id="langues">
+
+        <div class="section-title">
+            <p>COMMUNICATION</p>
+            <h2>Mes <span>langues</span></h2>
+        </div>
+
+        <div class="language-container">
+
+            <div class="language-card">
+                <i class="fa-solid fa-language"></i>
+                <h3>Malagasy</h3>
+                <p>Langue maternelle</p>
+                <div class="level">
+                    <span style="width: 100%"></span>
+                </div>
+            </div>
+
+            <div class="language-card">
+                <i class="fa-solid fa-language"></i>
+                <h3>Français</h3>
+                <p>À personnaliser</p>
+                <div class="level">
+                    <span style="width: 45%"></span>
+                </div>
+            </div>
+
+            <div class="language-card">
+                <i class="fa-solid fa-language"></i>
+                <h3>Anglais</h3>
+                <p>À personnaliser</p>
+                <div class="level">
+                    <span style="width: 20%"></span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- LOISIRS -->
+    <section class="section hobbies" id="loisirs">
+
+        <div class="section-title">
+            <p>EN DEHORS DES ÉTUDES</p>
+            <h2>Mes <span>loisirs</span></h2>
+        </div>
+
+        <div class="hobby-container">
+
+            <div class="hobby-card">
+                <i class="fa-solid fa-video"></i>
+                <h3>Montage vidéo</h3>
+            </div>
+
+            <div class="hobby-card">
+                <i class="fa-solid fa-camera"></i>
+                <h3>Photographie</h3>
+            </div>
+
+            <div class="hobby-card">
+                <i class="fa-solid fa-palette"></i>
+                <h3>Design graphique</h3>
+            </div>
+
+            <div class="hobby-card">
+                <i class="fa-solid fa-microchip"></i>
+                <h3>Technologie</h3>
+            </div>
+
+            <div class="hobby-card">
+                <i class="fa-solid fa-cube"></i>
+                <h3>Création 3D</h3>
+            </div>
+
+            <div class="hobby-card">
+                <i class="fa-solid fa-music"></i>
+                <h3>Musique & Cinéma</h3>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- CONTACT -->
+    <section class="section contact" id="contact">
+
+        <div class="section-title">
+            <p>RESTONS EN CONTACT</p>
+            <h2>Me <span>contacter</span></h2>
+        </div>
+
+        <div class="contact-container">
+
+            <div class="contact-info">
+
+                <h3>Parlons de votre projet !</h3>
+
+                <p>
+                    Vous souhaitez collaborer avec moi ou discuter
+                    d'un projet ? N'hésitez pas à me contacter.
+                </p>
+
+                <div class="contact-item">
+                    <i class="fa-solid fa-envelope"></i>
+                    <span>prispel21@gmail.com</span>
+                </div>
+
+                <div class="contact-item">
+                    <i class="fa-solid fa-phone"></i>
+                    <span>+261 32 42 972 95</span>
+                </div>
+
+                <div class="contact-item">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <span>Antananarivo, Madagascar</span>
+                </div>
+
+            </div>
+
+            <form class="contact-form"
+            action="mailto:tonemail@example.com"
+            method="post"
+            enctype="text/plain">
+
+                <input type="text" name="nom"
+                placeholder="Votre nom" required>
+
+                <input type="email" name="email"
+                placeholder="Votre adresse e-mail" required>
+
+                <input type="text" name="sujet"
+                placeholder="Sujet">
+
+                <textarea name="message"
+                placeholder="Votre message..."
+                rows="6" required></textarea>
+
+                <button type="submit" class="btn primary-btn">
+                    Envoyer le message
+                    <i class="fa-solid fa-paper-plane"></i>
+                </button>
+
+            </form>
+
+        </div>
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <a href="#accueil" class="logo">
+            BE Arson Pristel<span></span>
+        </a>
+
+        <p>
+            © 2026 Prispel — Tous droits réservés.
+        </p>
+
+        <a href="#accueil" class="back-top">
+            <i class="fa-solid fa-arrow-up"></i>
+        </a>
+
+    </footer>
+
+</body>
+</html>
